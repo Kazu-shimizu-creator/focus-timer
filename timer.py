@@ -20,7 +20,6 @@ RESET  = "\033[0m"
 BAR_WIDTH = 40
 
 sessions = []
-interrupted = False
 
 
 def clear_line():
@@ -148,8 +147,6 @@ def print_summary():
 
 
 def handle_sigint(sig, frame):
-    global interrupted
-    interrupted = True
     show_cursor()
     print(f"\n\n  {YELLOW}中断しました。{RESET}")
     print_summary()
